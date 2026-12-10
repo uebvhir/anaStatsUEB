@@ -26,12 +26,15 @@ ejemplo el resultado de \code{\link{list_files_ueb}}.}
 \item{type_file}{Tipo de archivo a leer: \code{"excel"}, \code{"csv"} o
 \code{"sav"}. Es obligatorio; véase \sQuote{Details}.}
 
-\item{sep}{Separador de campos para CSV (por defecto, \code{NULL}). En la versión
-actual \code{NULL} no autodetecta el separador; hay que indicarlo.}
+\item{sep}{Separador de campos para CSV. Por defecto \code{NULL}, que equivale a
+\code{"auto"}: \code{data.table::fread()} detecta el separador entre
+\code{,}, \code{\\t}, \code{" "}, \code{|}, \code{;} y \code{:}. Para fijarlo
+manualmente, indicar el carácter (p. ej. \code{sep = ","}). No es un valor
+válido pasar \code{""} a \code{fread()}: significa "sin separador" y lee cada
+línea como una única columna. Solo aplica a CSV; se ignora con Excel y SAV.}
 
-\item{dec}{Separador decimal para CSV (por defecto, \code{NULL}). En la versión
-actual hay que indicarlo (\code{"."} o \code{","}), porque \code{NULL} produce
-un error.}
+\item{dec}{Separador decimal para CSV. Por defecto \code{NULL}, que equivale a
+\code{"."}. Solo aplica a CSV; se ignora con Excel y SAV.}
 
 \item{skip_rows}{Número de filas que se omiten al principio del archivo (por
 defecto, 0). Se aplica a Excel y CSV; en SAV no tiene efecto.}
