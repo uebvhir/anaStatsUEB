@@ -64,8 +64,13 @@
 #'
 #' Biomedical Data Intelligence Unit (BIDU)
 #' Vall d'Hebron Research Institute (VHIR) | Vall d'Hebron Barcelona Hospital Campus.
+#' 
+#' @keywords internal decimales redondeo
 #'
-#' @export
+#' @importFrom stats sd
+#'
+#' @rdname summary.nround
+#' @export summary.nround
 summary.nround <- function(x, nround = 1, sig_sd = 2, nround_min = 1, nround_max = 3) {
   if (is.numeric(nround)) return(nround)
   if (!identical(nround, "auto"))
